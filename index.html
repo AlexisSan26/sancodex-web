@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#081629">
+  <meta name="description" content="Sancodex desarrolla soluciones de software para simplificar la operación y el crecimiento de los negocios. Conoce Agenda Ya y Caja Rápida.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Sancodex | Software que impulsa negocios">
+  <meta property="og:description" content="Tecnología práctica para organizar, administrar y hacer crecer tu negocio.">
+  <title>Sancodex | Software que impulsa negocios</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #071426;
+      --surface: #0d1e34;
+      --surface-2: #102641;
+      --text: #f4f7fb;
+      --muted: #a7b6c9;
+      --blue: #5aa7ff;
+      --cyan: #55d5e8;
+      --line: rgba(174, 201, 232, .15);
+      --max: 1160px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "DM Sans", sans-serif;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    .wrap { width: min(var(--max), calc(100% - 48px)); margin-inline: auto; }
+    .topbar {
+      position: sticky; top: 0; z-index: 10;
+      border-bottom: 1px solid var(--line);
+      background: rgba(7, 20, 38, .88);
+      backdrop-filter: blur(16px);
+    }
+    nav { min-height: 78px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { display: inline-flex; align-items: center; gap: 12px; font: 800 1.25rem "Manrope", sans-serif; letter-spacing: -.055em; }
+    .brand-mark {
+      width: 38px; height: 38px; display: grid; place-items: center; border-radius: 12px;
+      color: #06172b; background: linear-gradient(135deg, var(--cyan), var(--blue));
+      font: 800 1.15rem "Manrope", sans-serif;
+    }
+    .nav-links { display: flex; align-items: center; gap: 30px; color: var(--muted); font-size: .92rem; }
+    .nav-links a:hover { color: var(--text); }
+    .nav-contact {
+      color: var(--text) !important; border: 1px solid rgba(90,167,255,.5);
+      border-radius: 999px; padding: 10px 17px; transition: .2s ease;
+    }
+    .nav-contact:hover { background: rgba(90,167,255,.12); }
+    .hero { position: relative; overflow: hidden; padding: 112px 0 105px; }
+    .hero:before {
+      content: ""; position: absolute; width: 650px; height: 650px; right: -160px; top: -260px;
+      background: radial-gradient(circle, rgba(44,132,226,.22), transparent 68%); pointer-events: none;
+    }
+    .hero:after {
+      content: ""; position: absolute; width: 430px; height: 430px; left: -280px; bottom: -280px;
+      background: radial-gradient(circle, rgba(50,202,220,.12), transparent 70%); pointer-events: none;
+    }
+    .hero-content { position: relative; z-index: 1; max-width: 790px; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 9px; color: #8ec5ff; font-size: .78rem; font-weight: 700; letter-spacing: .15em; text-transform: uppercase; }
+    .eyebrow:before { content: ""; width: 23px; height: 1px; background: var(--cyan); }
+    h1, h2, h3, p { margin-top: 0; }
+    h1 { margin: 22px 0; font: 800 clamp(2.8rem, 6.5vw, 5.45rem)/1.08 "Manrope", sans-serif; letter-spacing: -.07em; }
+    .gradient { background: linear-gradient(100deg, #f5f8ff 8%, #8ec8ff 55%, #68dce7); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .hero-copy { max-width: 640px; color: var(--muted); font-size: clamp(1.05rem, 2vw, 1.2rem); line-height: 1.8; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 13px; margin-top: 34px; }
+    .button { display: inline-flex; justify-content: center; align-items: center; gap: 10px; min-height: 49px; padding: 0 21px; border-radius: 9px; font-weight: 700; transition: transform .2s, background .2s, border-color .2s; }
+    .button:hover { transform: translateY(-2px); }
+    .button-primary { color: #06172b; background: linear-gradient(110deg, #75dce7, #6eafff); }
+    .button-secondary { border: 1px solid var(--line); color: var(--text); background: rgba(255,255,255,.025); }
+    .section { padding: 88px 0; }
+    .section-heading { max-width: 660px; margin-bottom: 35px; }
+    .section-heading h2 { margin: 14px 0 12px; font: 750 clamp(2rem, 4vw, 3rem)/1.15 "Manrope", sans-serif; letter-spacing: -.055em; }
+    .section-heading p { color: var(--muted); margin-bottom: 0; }
+    .products { background: #09192c; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .product-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+    .product-card {
+      position: relative; display: flex; flex-direction: column; min-height: 330px; padding: 30px;
+      border: 1px solid var(--line); border-radius: 16px;
+      background: linear-gradient(145deg, rgba(18,43,70,.94), rgba(12,29,49,.96));
+      transition: transform .22s ease, border-color .22s ease;
+    }
+    .product-card:hover { transform: translateY(-4px); border-color: rgba(90,167,255,.48); }
+    .product-icon {
+      width: 52px; height: 52px; display: grid; place-items: center; border-radius: 14px;
+      background: rgba(90,167,255,.12); color: #8ec5ff; margin-bottom: 26px;
+    }
+    .product-icon svg { width: 25px; height: 25px; }
+    .product-card h3 { margin-bottom: 9px; font: 750 1.55rem "Manrope", sans-serif; letter-spacing: -.04em; }
+    .product-card p { color: var(--muted); max-width: 470px; margin-bottom: 24px; }
+    .product-link { margin-top: auto; display: inline-flex; align-items: center; gap: 9px; color: #8ec5ff; font-weight: 700; }
+    .product-link span { transition: transform .2s; }
+    .product-link:hover span { transform: translateX(4px); }
+    .about-grid { display: grid; grid-template-columns: .85fr 1.15fr; gap: 70px; align-items: start; }
+    .about-grid h2 { font: 750 clamp(2rem, 4vw, 2.8rem)/1.18 "Manrope", sans-serif; letter-spacing: -.055em; }
+    .about-copy { color: var(--muted); font-size: 1.04rem; }
+    .principles { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-top: 27px; }
+    .principle { padding: 18px; border: 1px solid var(--line); border-radius: 12px; background: rgba(255,255,255,.025); }
+    .principle strong { display: block; margin-bottom: 5px; color: var(--text); }
+    .principle span { color: var(--muted); font-size: .9rem; }
+    .contact {
+      padding: 58px; border: 1px solid rgba(90,167,255,.25); border-radius: 18px;
+      background: radial-gradient(ellipse at 100% 0%, rgba(65,144,225,.18), transparent 55%), var(--surface);
+      display: flex; align-items: center; justify-content: space-between; gap: 30px;
+    }
+    .contact h2 { margin: 0 0 8px; font: 750 clamp(1.8rem, 3vw, 2.5rem) "Manrope", sans-serif; letter-spacing: -.05em; }
+    .contact p { color: var(--muted); margin: 0; }
+    footer { border-top: 1px solid var(--line); padding: 28px 0; color: var(--muted); font-size: .88rem; }
+    .footer-inner { display: flex; justify-content: space-between; align-items: center; gap: 18px; }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 20px; }
+    .footer-links a:hover { color: var(--text); }
+    @media (max-width: 760px) {
+      .wrap { width: min(var(--max), calc(100% - 36px)); }
+      nav { min-height: 70px; }
+      .nav-links { gap: 15px; font-size: .85rem; }
+      .nav-links a:not(.nav-contact) { display: none; }
+      .hero { padding: 86px 0 82px; }
+      .section { padding: 70px 0; }
+      .product-grid, .about-grid { grid-template-columns: 1fr; }
+      .about-grid { gap: 22px; }
+      .product-card { min-height: 300px; }
+      .contact { padding: 32px 25px; align-items: flex-start; flex-direction: column; }
+      .footer-inner { align-items: flex-start; flex-direction: column; }
+    }
+    @media (max-width: 420px) {
+      .principles { grid-template-columns: 1fr; }
+      .hero-actions .button { width: 100%; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <nav class="wrap" aria-label="Navegación principal">
+      <a class="brand" href="#inicio" aria-label="Sancodex, inicio">
+        <span class="brand-mark" aria-hidden="true">S</span>
+        <span>SANCODEX</span>
+      </a>
+      <div class="nav-links">
+        <a href="#productos">Productos</a>
+        <a href="#nosotros">Nosotros</a>
+        <a class="nav-contact" href="mailto:contacto@sancodex.com">Contacto</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="inicio">
+      <div class="wrap">
+        <div class="hero-content">
+          <span class="eyebrow">Tecnología para avanzar</span>
+          <h1>Software que impulsa <span class="gradient">negocios.</span></h1>
+          <p class="hero-copy">Creamos soluciones digitales que ayudan a los negocios a trabajar con mayor claridad, organización y control. Tecnología útil, diseñada para resolver necesidades reales.</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#productos">Conoce nuestros productos <span aria-hidden="true">→</span></a>
+            <a class="button button-secondary" href="mailto:contacto@sancodex.com">Hablemos</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section products" id="productos">
+      <div class="wrap">
+        <div class="section-heading">
+          <span class="eyebrow">Nuestro ecosistema</span>
+          <h2>Herramientas para el día a día de tu negocio.</h2>
+          <p>Soluciones enfocadas en simplificar procesos y ayudarte a dedicar más tiempo a lo que realmente importa.</p>
+        </div>
+        <div class="product-grid">
+          <article class="product-card">
+            <div class="product-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M8 14h3M8 17h6"/></svg>
+            </div>
+            <h3>Agenda Ya</h3>
+            <p>Gestión de citas para negocios de servicios. Organiza tu agenda, administra tus horarios y facilita que tus clientes reserven.</p>
+            <a class="product-link" href="https://agenda.sancodex.com/" target="_blank" rel="noopener noreferrer">Conocer Agenda Ya <span aria-hidden="true">↗</span></a>
+          </article>
+          <article class="product-card">
+            <div class="product-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h2l2.2 11.2a2 2 0 0 0 2 1.6h8.9a2 2 0 0 0 2-1.6L22 7H6"/><circle cx="10" cy="20" r="1"/><circle cx="18" cy="20" r="1"/><path d="M9 10h8M13 6v8"/></svg>
+            </div>
+            <h3>Caja Rápida</h3>
+            <p>Un punto de venta para administrar productos, registrar ventas y llevar un mejor control de las operaciones de tu comercio.</p>
+            <a class="product-link" href="https://caja-rapida.pages.dev/" target="_blank" rel="noopener noreferrer">Conocer Caja Rápida <span aria-hidden="true">↗</span></a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="nosotros">
+      <div class="wrap about-grid">
+        <div>
+          <span class="eyebrow">Sobre Sancodex</span>
+          <h2>La tecnología debe hacer el trabajo más sencillo.</h2>
+        </div>
+        <div>
+          <p class="about-copy">Sancodex es una marca de desarrollo de software enfocada en crear herramientas digitales prácticas para empresas y emprendedores. Construimos productos con atención a la experiencia de uso, la confiabilidad y la evolución a largo plazo.</p>
+          <div class="principles">
+            <div class="principle"><strong>Enfoque práctico</strong><span>Funciones pensadas para necesidades reales.</span></div>
+            <div class="principle"><strong>Experiencia clara</strong><span>Herramientas fáciles de entender y utilizar.</span></div>
+            <div class="principle"><strong>Mejora continua</strong><span>Productos que evolucionan con sus usuarios.</span></div>
+            <div class="principle"><strong>Visión a largo plazo</strong><span>Construcción responsable y sostenible.</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="contacto">
+      <div class="wrap">
+        <div class="contact">
+          <div>
+            <span class="eyebrow">Contacto</span>
+            <h2>¿Hablamos de tu negocio?</h2>
+            <p>Escríbenos. Nos encantará conocer lo que necesitas.</p>
+          </div>
+          <a class="button button-primary" href="mailto:contacto@sancodex.com">contacto@sancodex.com <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <a class="brand" href="#inicio"><span class="brand-mark" aria-hidden="true">S</span><span>SANCODEX</span></a>
+      <span>© <span id="year">2026</span> Sancodex. Todos los derechos reservados.</span>
+      <div class="footer-links">
+        <a href="https://agenda.sancodex.com/" target="_blank" rel="noopener noreferrer">Agenda Ya</a>
+        <a href="https://caja-rapida.pages.dev/" target="_blank" rel="noopener noreferrer">Caja Rápida</a>
+        <a href="mailto:contacto@sancodex.com">Contacto</a>
+      </div>
+    </div>
+  </footer>
+  <script>document.getElementById("year").textContent = new Date().getFullYear();</script>
+</body>
+</html>
