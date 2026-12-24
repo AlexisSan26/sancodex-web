@@ -8,7 +8,16 @@
   <meta property="og:type" content="website">
   <meta property="og:title" content="Sancodex | Software que impulsa negocios">
   <meta property="og:description" content="Tecnología práctica para organizar, administrar y hacer crecer tu negocio.">
+  <meta property="og:url" content="https://sancodex.com/">
+  <meta property="og:image" content="https://sancodex.com/assets/brand/Sancodex-og.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Logotipo de Sancodex sobre fondo azul marino">
   <title>Sancodex | Software que impulsa negocios</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="./assets/brand/Sancodex-app-32.png">
+  <link rel="icon" type="image/svg+xml" sizes="any" href="./assets/brand/Sancodex-app.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="./assets/brand/Sancodex-app-180.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -44,12 +53,8 @@
       backdrop-filter: blur(16px);
     }
     nav { min-height: 78px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
-    .brand { display: inline-flex; align-items: center; gap: 12px; font: 800 1.25rem "Manrope", sans-serif; letter-spacing: -.055em; }
-    .brand-mark {
-      width: 38px; height: 38px; display: grid; place-items: center; border-radius: 12px;
-      color: #06172b; background: linear-gradient(135deg, var(--cyan), var(--blue));
-      font: 800 1.15rem "Manrope", sans-serif;
-    }
+    .brand { display: inline-flex; align-items: center; }
+    .brand img { display: block; width: 150px; max-width: 100%; height: auto; }
     .nav-links { display: flex; align-items: center; gap: 30px; color: var(--muted); font-size: .92rem; }
     .nav-links a:hover { color: var(--text); }
     .nav-contact {
@@ -67,6 +72,7 @@
       background: radial-gradient(circle, rgba(50,202,220,.12), transparent 70%); pointer-events: none;
     }
     .hero-content { position: relative; z-index: 1; max-width: 790px; }
+    .hero-brand { display: block; width: 280px; max-width: 100%; height: auto; margin-bottom: 16px; }
     .eyebrow { display: inline-flex; align-items: center; gap: 9px; color: #8ec5ff; font-size: .78rem; font-weight: 700; letter-spacing: .15em; text-transform: uppercase; }
     .eyebrow:before { content: ""; width: 23px; height: 1px; background: var(--cyan); }
     h1, h2, h3, p { margin-top: 0; }
@@ -133,6 +139,8 @@
       .footer-inner { align-items: flex-start; flex-direction: column; }
     }
     @media (max-width: 420px) {
+      .hero { padding-top: 48px; }
+      .hero-brand { width: 180px; margin-bottom: 10px; }
       .principles { grid-template-columns: 1fr; }
       .hero-actions .button { width: 100%; }
     }
@@ -145,8 +153,7 @@
   <header class="topbar">
     <nav class="wrap" aria-label="Navegación principal">
       <a class="brand" href="#inicio" aria-label="Sancodex, inicio">
-        <span class="brand-mark" aria-hidden="true">S</span>
-        <span>SANCODEX</span>
+        <img src="./assets/brand/Sancodex-mono-blanco.svg" alt="" width="150" height="48">
       </a>
       <div class="nav-links">
         <a href="#productos">Productos</a>
@@ -160,6 +167,7 @@
     <section class="hero" id="inicio">
       <div class="wrap">
         <div class="hero-content">
+          <img class="hero-brand" src="./assets/brand/Sancodex-horizontal-oscuro.svg" alt="Sancodex" width="600" height="192">
           <span class="eyebrow">Tecnología para avanzar</span>
           <h1>Software que impulsa <span class="gradient">negocios.</span></h1>
           <p class="hero-copy">Creamos soluciones digitales que ayudan a los negocios a trabajar con mayor claridad, organización y control. Tecnología útil, diseñada para resolver necesidades reales.</p>
@@ -233,7 +241,9 @@
 
   <footer>
     <div class="wrap footer-inner">
-      <a class="brand" href="#inicio"><span class="brand-mark" aria-hidden="true">S</span><span>SANCODEX</span></a>
+      <a class="brand" href="#inicio" aria-label="Sancodex, inicio">
+        <img src="./assets/brand/Sancodex-mono-blanco.svg" alt="" width="150" height="48" loading="lazy">
+      </a>
       <span>© <span id="year">2026</span> Sancodex. Todos los derechos reservados.</span>
       <div class="footer-links">
         <a href="https://agenda.sancodex.com/" target="_blank" rel="noopener noreferrer">Agenda Ya</a>
